@@ -2,14 +2,23 @@ name: CI
 
 on:
   push:
-    branches: [ "main" ]
+    branches:
+      - main
+
   pull_request:
-    branches: [ "main" ]
+    branches:
+      - main
+
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+
       - name: Check Files
         run: ls -la
+
+      - name: Success Message
+        run: echo "CI Workflow executed successfully!"
