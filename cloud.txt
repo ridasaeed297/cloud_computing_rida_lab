@@ -1,0 +1,2 @@
+Cloud computing is a modern technology that allows individuals and organizations to use computing facilitiesthrough the Internet.
+These facilities include servers, storage systems, databases, networking, and software applications. Instead of buying expensive computer equipment, users can access resources from cloud service providers whenever required.
