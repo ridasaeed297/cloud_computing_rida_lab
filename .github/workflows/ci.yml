@@ -1,11 +1,10 @@
 
-name: Online Library CI/CD Pipeline
+name: Enhanced CI Workflow with CD
 
 on:
   push:
     branches:
       - main
-
   workflow_dispatch:
 
 permissions:
@@ -14,35 +13,28 @@ permissions:
   id-token: write
 
 jobs:
-
-  # Job 1: Build and Validate
   build:
-    name: Build and Validate
+    name: Build Website
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Check HTML File
+      - name: Validate HTML File
         run: |
           test -f index.html
-          echo "HTML file found successfully!"
-
-      - name: Validate HTML Tags
-        run: |
           grep -qi '<html' index.html
           grep -qi '</html>' index.html
-          echo "HTML validation successful!"
+          echo "Build completed successfully!"
 
-      - name: Upload Website Artifact
+      - name: Upload Website
         uses: actions/upload-pages-artifact@v3
         with:
-          path: '.'
+          path: .
 
-  # Job 2: Run Library Content Tests
   test:
-    name: Run Library Content Tests
+    name: Test Website
     needs: build
     runs-on: ubuntu-latest
 
@@ -50,21 +42,15 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Test Online Library Heading
-        run: grep -qi 'Online Library' index.html
+      - name: Check Website Content
+        run: |
+          grep -qi 'Online Library' index.html
+          grep -qi 'Available Books' index.html
+          grep -qi 'Contact' index.html
+          echo "All tests passed successfully!"
 
-      - name: Test Available Books Section
-        run: grep -qi 'Available Books' index.html
-
-      - name: Test Contact Section
-        run: grep -qi 'Contact' index.html
-
-      - name: Test Completed
-        run: echo "All library content tests passed!"
-
-  # Job 3: Deploy Website
   deploy:
-    name: Deploy to GitHub Pages
+    name: Deploy Website
     needs: test
     runs-on: ubuntu-latest
 
@@ -76,6 +62,6 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: Deploy Website
+      - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
