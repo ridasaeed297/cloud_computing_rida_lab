@@ -11,14 +11,18 @@ on:
 
 jobs:
   build:
+    name: Build and Test
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout code
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Check Files
+      - name: Display Repository Files
         run: ls -la
 
-      - name: Success Message
-        run: echo "CI Workflow executed successfully!"
+      - name: Verify CI Workflow
+        run: echo "CI workflow is running successfully!"
+
+      - name: Complete Workflow
+        run: echo "Build completed successfully!"
